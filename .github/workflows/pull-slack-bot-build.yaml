@@ -1,23 +1,15 @@
 name: pull-slack-bot-build
 
 on:
-  pull_request_target:
+  pull_request:
     types: [ opened, edited, synchronize, reopened, ready_for_review ]
 
 permissions:
-  id-token: write # This is required for requesting the JWT token
-  contents: read # This is required for actions/checkout
+  contents: read
 
 jobs:
-  restricted-gate:
-    runs-on: ubuntu-latest
-    environment: restricted
-    steps:
-      - run: echo "Build approved"
-
   build-image:
-    needs: restricted-gate
-    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@main # Usage: kyma-project/test-infra/.github/workflows/image-builder.yml@main
+    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@e228e5cb74eb756d78fd045052adf3b56289a8d8 # main
     with:
       name: slack-bot
       dockerfile: Dockerfile
